@@ -1,23 +1,15 @@
 :root {
-  /* Paleta base (fácil de adaptar apenas subas tu foto) */
-  --bg-deep: #0F172A;
-  --surface: #1C273A;
-  --surface-border: rgba(229, 193, 88, 0.22);
-
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-
-  --gold: #E5C158;
-  --gold-bright: #FDE68A;
-  --gold-dark: #A16207;
-
-  --crimson: #B91C1C;
-  --crimson-deep: #7F1D1D;
-  --pine: #14532D;
+  /* Paleta exacta de tu Brandboard */
+  --dark-green: #00262B;
+  --dark-green-soft: #063940;
+  --turquoise: #30E3DF;
+  --saffron: #E3C530;
+  --pink: #F48DCC;
+  --white: #FFFFFF;
 
   --font-display: 'League Spartan', sans-serif;
-  --font-mono: 'Sono', monospace;
   --font-body: 'Roboto', sans-serif;
+  --font-script: 'Caveat', cursive;
 }
 
 * {
@@ -28,8 +20,16 @@
 
 html, body {
   height: 100%;
-  background: radial-gradient(circle at 50% 0%, #1E293B 0%, var(--bg-deep) 65%);
-  color: var(--text-main);
+  background-color: var(--dark-green);
+  /* Patrón isométrico sutil inspirado en tu brandboard */
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(48, 227, 223, 0.14) 0%, transparent 55%),
+    linear-gradient(30deg, rgba(227, 197, 48, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(227, 197, 48, 0.05) 87.5%, rgba(227, 197, 48, 0.05)),
+    linear-gradient(150deg, rgba(244, 141, 204, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(244, 141, 204, 0.05) 87.5%, rgba(244, 141, 204, 0.05)),
+    linear-gradient(60deg, rgba(48, 227, 223, 0.04) 25%, transparent 25.5%, transparent 75%, rgba(48, 227, 223, 0.04) 75%, rgba(48, 227, 223, 0.04));
+  background-size: 100% 100%, 48px 84px, 48px 84px, 48px 84px;
+  background-position: 0 0, 0 0, 0 0, 24px 42px;
+  color: var(--white);
   font-family: var(--font-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -53,7 +53,6 @@ html, body {
   padding: 24px 18px;
 }
 
-/* Paneles intercambiables */
 .panel {
   grid-area: 1 / 1;
   width: 100%;
@@ -61,8 +60,8 @@ html, body {
   text-align: center;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(18px) scale(0.96);
-  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px) scale(0.95);
+  transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .panel.is-visible {
@@ -72,22 +71,31 @@ html, body {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
-  color: var(--gold);
-  margin-bottom: 10px;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--dark-green);
+  background: var(--saffron);
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--white);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  margin-bottom: 14px;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 6vw, 2.4rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 6.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.04;
   margin-bottom: 10px;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
 }
 
 .subtitle {
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 0.96rem;
   line-height: 1.5;
   max-width: 34ch;
@@ -95,13 +103,13 @@ html, body {
 }
 
 /* ========================
-   ESCENA DE LA CAJA 3D CSS
+   CAJA DE REGALO ESTILO STICKER 3D
    ======================== */
 .gift-scene {
   position: relative;
-  width: 210px;
-  height: 210px;
-  margin: 12px auto 34px;
+  width: 220px;
+  height: 220px;
+  margin: 10px auto 34px;
   display: grid;
   place-items: center;
   perspective: 900px;
@@ -109,20 +117,20 @@ html, body {
 
 .gift-aura {
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(229, 193, 88, 0.26) 0%, rgba(185, 28, 28, 0.08) 50%, transparent 72%);
+  background: radial-gradient(circle, rgba(48, 227, 223, 0.28) 0%, rgba(244, 141, 204, 0.12) 50%, transparent 72%);
   filter: blur(10px);
   animation: aura-breathe 4s ease-in-out infinite;
 }
 
 .light-burst {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: radial-gradient(circle, #FFFBEB 0%, var(--gold) 40%, transparent 72%);
+  background: radial-gradient(circle, var(--white) 0%, var(--saffron) 45%, transparent 72%);
   opacity: 0;
   transform: scale(0.2);
   pointer-events: none;
@@ -130,23 +138,25 @@ html, body {
 
 .gift-box {
   position: relative;
-  width: 146px;
-  height: 132px;
+  width: 150px;
+  height: 136px;
   transform-style: preserve-3d;
-  animation: gift-float 3.6s ease-in-out infinite;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+  animation: gift-float 3.4s ease-in-out infinite;
+  /* Borde blanco tipo sticker alrededor de toda la caja */
+  filter: drop-shadow(0 0 0 var(--white)) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45));
 }
 
 /* Tapa */
 .gift-lid {
   position: relative;
-  width: 160px;
-  height: 36px;
+  width: 164px;
+  height: 38px;
   left: -7px;
   top: 0;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #DC2626 0%, var(--crimson) 55%, var(--crimson-deep) 100%);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: var(--saffron);
+  border: 4px solid var(--white);
+  box-shadow: inset 0 -5px 0 rgba(0, 38, 43, 0.18);
   z-index: 3;
   transform-origin: left bottom;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
@@ -159,38 +169,40 @@ html, body {
   left: 50%;
   width: 24px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold));
+  background: var(--pink);
+  border-left: 2px solid var(--dark-green);
+  border-right: 2px solid var(--dark-green);
 }
 
-/* Moño */
+/* Moño pop */
 .bow {
   position: absolute;
-  top: -28px;
+  top: -32px;
   left: 50%;
   transform: translateX(-50%);
-  width: 78px;
-  height: 32px;
+  width: 82px;
+  height: 34px;
 }
 
 .bow-loop {
   position: absolute;
   bottom: 0;
-  width: 36px;
-  height: 28px;
-  border: 6px solid var(--gold);
-  border-radius: 50% 50% 10% 50%;
-  box-shadow: inset 0 0 8px rgba(253, 230, 138, 0.4);
+  width: 38px;
+  height: 30px;
+  background: var(--pink);
+  border: 4px solid var(--white);
+  border-radius: 50% 50% 12% 50%;
 }
 
 .bow-loop.left {
-  left: 4px;
-  transform: rotate(16deg);
+  left: 3px;
+  transform: rotate(15deg);
 }
 
 .bow-loop.right {
-  right: 4px;
-  border-radius: 50% 50% 50% 10%;
-  transform: rotate(-16deg);
+  right: 3px;
+  border-radius: 50% 50% 50% 12%;
+  transform: rotate(-15deg);
 }
 
 .bow-knot {
@@ -198,22 +210,23 @@ html, body {
   bottom: -2px;
   left: 50%;
   transform: translateX(-50%);
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--turquoise);
+  border: 3px solid var(--white);
 }
 
 /* Cuerpo */
 .gift-body {
   position: relative;
-  width: 146px;
-  height: 102px;
-  margin-top: -4px;
-  border-radius: 4px 4px 12px 12px;
-  background: linear-gradient(160deg, #991B1B 0%, var(--crimson-deep) 100%);
-  box-shadow: 0 22px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  width: 150px;
+  height: 104px;
+  margin-top: -5px;
+  border-radius: 6px 6px 14px 14px;
+  background: var(--turquoise);
+  border: 4px solid var(--white);
+  box-shadow: inset 0 -10px 0 rgba(0, 38, 43, 0.16);
   overflow: hidden;
   z-index: 2;
 }
@@ -225,7 +238,9 @@ html, body {
   left: 50%;
   width: 24px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold));
+  background: var(--pink);
+  border-left: 2px solid var(--dark-green);
+  border-right: 2px solid var(--dark-green);
 }
 
 .ribbon-horizontal {
@@ -234,32 +249,34 @@ html, body {
   right: 0;
   top: 44%;
   height: 20px;
-  background: linear-gradient(180deg, var(--gold-bright), var(--gold), var(--gold-dark));
-  opacity: 0.92;
+  background: var(--saffron);
+  border-top: 2px solid var(--dark-green);
+  border-bottom: 2px solid var(--dark-green);
 }
 
 .gift-tag {
   position: absolute;
-  right: 12px;
+  right: 10px;
   bottom: 10px;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: var(--bg-deep);
-  border: 1px solid rgba(229, 193, 88, 0.5);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--gold-bright);
-  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--dark-green);
+  border: 2px solid var(--white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.68rem;
+  color: var(--saffron);
+  letter-spacing: 0.06em;
 }
 
 /* Estado: LISTO PARA DESTAPAR */
 .gift-scene.is-ready .gift-box {
-  animation: gift-wiggle 1.8s ease-in-out infinite;
+  animation: gift-wiggle 1.6s ease-in-out infinite;
 }
 
 .gift-scene.is-ready .gift-aura {
-  background: radial-gradient(circle, rgba(253, 230, 138, 0.45) 0%, rgba(229, 193, 88, 0.16) 45%, transparent 72%);
-  animation: aura-pulse 1.8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(227, 197, 48, 0.5) 0%, rgba(48, 227, 223, 0.2) 50%, transparent 72%);
+  animation: aura-pulse 1.6s ease-in-out infinite;
 }
 
 /* Estado: DESTAPANDO */
@@ -268,7 +285,7 @@ html, body {
 }
 
 .gift-scene.is-opening .gift-lid {
-  transform: translateY(-78px) translateX(-18px) rotateZ(-34deg) rotateX(48deg);
+  transform: translateY(-82px) translateX(-18px) rotateZ(-36deg) rotateX(48deg);
   opacity: 0;
 }
 
@@ -277,7 +294,7 @@ html, body {
 }
 
 .gift-scene.is-opening .gift-body {
-  transform: scale(0.88) translateY(16px);
+  transform: scale(0.86) translateY(16px);
   opacity: 0;
   transition: transform 0.65s ease 0.2s, opacity 0.55s ease 0.2s;
 }
@@ -289,150 +306,148 @@ html, body {
   position: relative;
   width: 100%;
   padding: 18px 22px;
-  border-radius: 16px;
-  border: 1px solid var(--surface-border);
-  background: var(--surface);
-  color: var(--text-main);
+  border-radius: 18px;
+  border: 3px solid var(--white);
+  background: var(--dark-green-soft);
+  color: var(--white);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
 }
 
 .unwrap-btn.is-locked {
   cursor: not-allowed;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .unwrap-btn.is-unlocked {
   cursor: pointer;
-  border-color: var(--gold-bright);
-  background: linear-gradient(135deg, #B45309 0%, var(--gold) 50%, #CA8A04 100%);
-  color: #0F172A;
-  box-shadow: 0 0 28px rgba(229, 193, 88, 0.45);
+  background: var(--saffron);
+  color: var(--dark-green);
+  box-shadow: 0 7px 0 var(--pink), 0 0 28px rgba(227, 197, 48, 0.45);
 }
 
 .unwrap-btn.is-unlocked:active {
-  transform: scale(0.97);
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 var(--pink);
 }
 
 .btn-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .countdown {
-  font-family: var(--font-mono);
-  font-size: clamp(1.15rem, 4.5vw, 1.4rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5vw, 1.55rem);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
 
-.unwrap-btn.is-unlocked .countdown {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  letter-spacing: 0.03em;
-}
-
-/* Brillo diagonal que recorre el botón desbloqueado */
 .btn-shine {
   position: absolute;
   inset: 0;
   transform: translateX(-120%);
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
   pointer-events: none;
 }
 
 .unwrap-btn.is-unlocked .btn-shine {
-  animation: shine-sweep 2.6s ease-in-out infinite;
+  animation: shine-sweep 2.4s ease-in-out infinite;
 }
 
 .footnote {
-  margin-top: 16px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  opacity: 0.8;
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ========================
-   TARJETA REVELADA
+   TARJETA REVELADA (ESTILO STICKER)
    ======================== */
 .reveal-card {
-  background: linear-gradient(180deg, rgba(28, 39, 58, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
-  border: 1px solid rgba(229, 193, 88, 0.35);
-  border-radius: 24px;
+  background: var(--dark-green-soft);
+  border: 4px solid var(--white);
+  border-radius: 26px;
   padding: 34px 24px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(253, 230, 138, 0.25);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 0 var(--saffron), 0 26px 50px rgba(0, 0, 0, 0.5);
 }
 
 .card-badge {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.22em;
-  color: var(--gold-bright);
-  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--dark-green);
+  padding: 6px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(229, 193, 88, 0.35);
-  background: rgba(20, 83, 45, 0.35);
+  border: 2px solid var(--white);
+  background: var(--turquoise);
   margin-bottom: 18px;
 }
 
 .reveal-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 6vw, 2.2rem);
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 6vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.06;
   margin-bottom: 14px;
 }
 
 .reveal-copy {
-  color: #CBD5E1;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 0.98rem;
   line-height: 1.6;
   margin-bottom: 26px;
 }
 
 .daviplata-box {
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(229, 193, 88, 0.45);
-  border-radius: 16px;
+  background: var(--dark-green);
+  border: 3px solid var(--saffron);
+  border-radius: 18px;
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 24px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
 }
 
 .daviplata-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--gold);
+  letter-spacing: 0.12em;
+  color: var(--pink);
 }
 
 .daviplata-cta {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--text-main);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--turquoise);
 }
 
 .daviplata-note {
   font-size: 0.84rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .signature {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  color: var(--gold);
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--saffron);
 }
 
 /* ========================
@@ -440,25 +455,25 @@ html, body {
    ======================== */
 @keyframes gift-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+  50% { transform: translateY(-10px); }
 }
 
 @keyframes gift-wiggle {
   0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-  20% { transform: translateY(-6px) rotate(-3.5deg) scale(1.03); }
-  40% { transform: translateY(-8px) rotate(3.5deg) scale(1.04); }
-  60% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+  20% { transform: translateY(-6px) rotate(-4deg) scale(1.04); }
+  40% { transform: translateY(-8px) rotate(4deg) scale(1.05); }
+  60% { transform: translateY(-4px) rotate(-2.5deg) scale(1.02); }
   80% { transform: translateY(-2px) rotate(1.5deg) scale(1.01); }
 }
 
 @keyframes aura-breathe {
   0%, 100% { transform: scale(0.95); opacity: 0.65; }
-  50% { transform: scale(1.1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 1; }
 }
 
 @keyframes aura-pulse {
   0%, 100% { transform: scale(1); opacity: 0.75; }
-  50% { transform: scale(1.22); opacity: 1; }
+  50% { transform: scale(1.24); opacity: 1; }
 }
 
 @keyframes burst-expand {
