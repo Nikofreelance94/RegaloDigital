@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Un regalo para tu proyecto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@300;400;500&family=Sono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo para nieve ambiental y confeti dorado al destapar -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- VISTA 1: Regalo cerrado + cuenta regresiva -->
+    <section id="locked-view" class="panel is-visible" aria-live="polite">
+      <p class="eyebrow">NAVIDAD 2026</p>
+      <h1 class="title">Algo especial para tu proyecto</h1>
+      <p class="subtitle" id="status-subtitle">
+        Tu regalo está programado para liberarse justo en Nochebuena.
+      </p>
+
+      <!-- Caja de regalo en capas para animación CSS 3D -->
+      <div class="gift-scene" id="gift-scene" aria-hidden="true">
+        <div class="gift-aura"></div>
+        <div class="light-burst"></div>
+
+        <div class="gift-box">
+          <!-- Tapa + moño -->
+          <div class="gift-lid">
+            <div class="bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-ribbon"></div>
+          </div>
+
+          <!-- Cuerpo de la caja -->
+          <div class="gift-body">
+            <div class="ribbon-vertical"></div>
+            <div class="ribbon-horizontal"></div>
+            <div class="gift-tag">24 DIC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón principal que actúa como cuenta regresiva -->
+      <button id="unwrap-btn" class="unwrap-btn is-locked" type="button" disabled>
+        <span class="btn-label" id="btn-label">Disponible en</span>
+        <span class="countdown" id="countdown">--d : --h : --m : --s</span>
+        <span class="btn-shine" aria-hidden="true"></span>
+      </button>
+
+      <p class="footnote">24 de diciembre · 12:00 p. m. (Hora Colombia)</p>
+    </section>
+
+    <!-- VISTA 2: Tarjeta revelada -->
+    <section id="revealed-view" class="panel reveal-card" aria-hidden="true">
+      <div class="card-badge">✦ FELIZ NAVIDAD ✦</div>
+
+      <h2 class="reveal-title">¡Es hora de impulsar tu proyecto!</h2>
+
+      <p class="reveal-copy">
+        Este regalo es un pequeño empujón para esa meta que tienes en mente.
+        Sé que vas a hacer algo increíble con él.
+      </p>
+
+      <div class="daviplata-box">
+        <span class="daviplata-kicker">Tu regalo ya está en camino</span>
+        <strong class="daviplata-cta">Revisa tu DaviPlata</strong>
+        <span class="daviplata-note">
+          La transferencia fue programada para hoy a las 12:00 p. m.
+        </span>
+      </div>
+
+      <p class="signature">Con todo mi cariño, tu hermano.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
