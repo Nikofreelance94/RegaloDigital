@@ -104,7 +104,8 @@ const snowflakes = Array.from({ length: 55 }, () => ({
 }));
 
 const confetti = [];
-const CONFETTI_COLORS = ['#FDE68A', '#E5C158', '#F8FAFC', '#DC2626', '#22C55E'];
+const CONFETTI_COLORS = ['#E3C530', '#30E3DF', '#F48DCC', '#FFFFFF'];
+
 
 function spawnConfettiBurst() {
   const cx = width / 2;
