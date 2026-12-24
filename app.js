@@ -1,7 +1,7 @@
 /* =================================================
    CONFIGURACIÓN PRINCIPAL (edita solo estas líneas)
    ================================================= */
-const YOUTUBE_VIDEO_ID = 'ID_DE_TU_VIDEO'; // Ej: 'dQw4w9WgXcQ'
+const YOUTUBE_VIDEO_ID = '40oMoxnlVlI'; // Ej: 'dQw4w9WgXcQ'
 const YOUTUBE_START_SECONDS = 45;          // Segundo exacto donde arranca la canción
 const TARGET_DATE = new Date('2026-12-25T00:00:00-05:00').getTime();
 
