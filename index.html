@@ -33,10 +33,11 @@
         Toca el regalo para descubrir tu sorpresa navideña.
       </p>
 
-      <!-- Caja de regalo interactiva en 3D CSS -->
-      <div class="gift-scene" id="gift-scene" role="button" tabindex="0" aria-label="Tocar el regalo">
+           <!-- Caja de regalo divisible en 3D + contador emergente -->
+      <div class="gift-scene" id="gift-scene" role="button" tabindex="0" aria-label="Romper el regalo">
         <div class="gift-aura"></div>
         <div class="light-burst"></div>
+        <div class="crack-glow"></div>
 
         <div class="gift-box">
           <div class="gift-lid">
@@ -48,11 +49,24 @@
             <div class="lid-ribbon"></div>
           </div>
 
-          <div class="gift-body">
-            <div class="ribbon-vertical"></div>
-            <div class="ribbon-horizontal"></div>
-            <div class="gift-tag">NAVIDAD</div>
+          <!-- Cuerpo dividido en 2 mitades para la animación de ruptura -->
+          <div class="gift-body-split">
+            <div class="gift-half left">
+              <div class="ribbon-vertical"></div>
+              <div class="ribbon-horizontal"></div>
+            </div>
+            <div class="gift-half right">
+              <div class="ribbon-vertical"></div>
+              <div class="ribbon-horizontal"></div>
+              <div class="gift-tag">NAVIDAD</div>
+            </div>
           </div>
+        </div>
+
+        <!-- Contador que emerge desde el interior al romperse la caja -->
+        <div class="emerged-timer" id="emerged-timer" aria-hidden="true">
+          <span class="timer-kicker">Faltan para abrirlo</span>
+          <div class="timer-digits" id="timer-digits">--d : --h : --m : --s</div>
         </div>
       </div>
 
