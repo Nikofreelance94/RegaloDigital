@@ -10,25 +10,35 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Lienzo para nieve ambiental y confeti dorado al destapar -->
+  <!-- VIDEO DE FONDO DE YOUTUBE + CAPA DE CONTRASTE -->
+  <div class="video-bg" aria-hidden="true">
+    <div id="yt-player"></div>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Botón discreto de audio -->
+  <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Activar o silenciar música">
+    🔇
+  </button>
+
+  <!-- Lienzo Canvas 2D: Nieve realista en 3 capas + confeti dorado -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <main class="stage">
-    <!-- VISTA 1: Regalo cerrado + cuenta regresiva -->
+    <!-- VISTA 1: Regalo cerrado (al abrir solo invita a tocar el regalo) -->
     <section id="locked-view" class="panel is-visible" aria-live="polite">
       <p class="eyebrow">NAVIDAD 2026</p>
       <h1 class="title">Algo especial para tu proyecto</h1>
       <p class="subtitle" id="status-subtitle">
-        Tu regalo está programado para liberarse justo en Nochebuena.
+        Toca el regalo para descubrir tu sorpresa navideña.
       </p>
 
-      <!-- Caja de regalo en capas para animación CSS 3D -->
-      <div class="gift-scene" id="gift-scene" aria-hidden="true">
+      <!-- Caja de regalo interactiva en 3D CSS -->
+      <div class="gift-scene" id="gift-scene" role="button" tabindex="0" aria-label="Tocar el regalo">
         <div class="gift-aura"></div>
         <div class="light-burst"></div>
 
         <div class="gift-box">
-          <!-- Tapa + moño -->
           <div class="gift-lid">
             <div class="bow">
               <span class="bow-loop left"></span>
@@ -38,26 +48,28 @@
             <div class="lid-ribbon"></div>
           </div>
 
-          <!-- Cuerpo de la caja -->
           <div class="gift-body">
             <div class="ribbon-vertical"></div>
             <div class="ribbon-horizontal"></div>
-            <div class="gift-tag">24 DIC</div>
+            <div class="gift-tag">NAVIDAD</div>
           </div>
         </div>
       </div>
 
-      <!-- Botón principal que actúa como cuenta regresiva -->
-      <button id="unwrap-btn" class="unwrap-btn is-locked" type="button" disabled>
-        <span class="btn-label" id="btn-label">Disponible en</span>
-        <span class="countdown" id="countdown">--d : --h : --m : --s</span>
+      <!-- Botón principal -->
+      <button id="unwrap-btn" class="unwrap-btn" type="button">
+        <span class="btn-label" id="btn-label">¡Tu sorpresa te espera!</span>
+        <span class="countdown" id="countdown">Tocar el regalo</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </button>
 
-      <p class="footnote">24 de diciembre · 12:00 p. m. (Hora Colombia)</p>
+      <!-- Fecha oculta hasta después del primer toque -->
+      <p class="footnote is-hidden" id="footnote">
+        Disponible en Navidad · 25 de diciembre, 12:00 a. m. (Hora Colombia)
+      </p>
     </section>
 
-    <!-- VISTA 2: Tarjeta revelada -->
+    <!-- VISTA 2: Tarjeta revelada con el comprobante -->
     <section id="revealed-view" class="panel reveal-card" aria-hidden="true">
       <div class="card-badge">✦ FELIZ NAVIDAD ✦</div>
 
@@ -68,18 +80,20 @@
         Sé que vas a hacer algo increíble con él.
       </p>
 
-      <div class="daviplata-box">
-        <span class="daviplata-kicker">Tu regalo ya está en camino</span>
-        <strong class="daviplata-cta">Revisa tu DaviPlata</strong>
-        <span class="daviplata-note">
-          La transferencia fue programada para hoy a las 12:00 p. m.
-        </span>
+      <div class="receipt-box">
+        <span class="receipt-kicker">Comprobante de tu regalo</span>
+        <a href="comprobante.jpg" target="_blank" rel="noopener" class="receipt-link" title="Toca para ampliar">
+          <img src="comprobante.jpg" alt="Comprobante de transferencia" class="receipt-img" />
+        </a>
+        <span class="receipt-note">Toca la imagen para ampliarla · Revisa tu cuenta</span>
       </div>
 
       <p class="signature">Con todo mi cariño, tu hermano.</p>
     </section>
   </main>
 
+  <!-- API oficial de YouTube -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="app.js"></script>
 </body>
 </html>
